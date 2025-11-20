@@ -1,8 +1,10 @@
 const fs = require('fs');
 const path = require('path');
+require('dotenv').config({ path: '.env.local' });
 
 const envPath = path.join(process.cwd(), '.env.local');
-const content = 'GOOGLE_GENERATIVE_AI_API_KEY=AIzaSyCSMWPlP7VHpkRo1e0EjNYY1esIa9z2WHk';
+const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY || 'YOUR_API_KEY_HERE';
+const content = `GOOGLE_GENERATIVE_AI_API_KEY=${apiKey}`;
 
 try {
     fs.writeFileSync(envPath, content, 'utf8');
